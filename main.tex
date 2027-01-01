@@ -1,0 +1,1518 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+
+\title[Integrability of a single mode density]{Integrability of a single mode density for two randomly switched affine flows}
+
+\author{Yitzchak Shmalo}
+\date{1 January 2027}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem,
+Jerusalem, Israel. Work done while in research partnership with Axia
+(BRAG Research Partnership).}
+
+\subjclass[2020]{60J25, 37A50, 34F05}
+\keywords{random switching, piecewise deterministic Markov process, invariant density, integrability}
+
+
+\begin{document}
+
+\begin{abstract}
+A point follows $\dot x=A(x-c_I)$ in $\R^d$, where $A$ is Hurwitz,
+$c_1-c_0$ is cyclic and $I$ switches between two states at rates
+$\lambda_0,\lambda_1$. Put $D=-\operatorname{tr}A$ and let $\chi$
+be the largest contraction rate. For $1<p<\infty$ the stationary
+density of mode $j$ belongs to $L^p$ precisely when its exit rate
+exceeds $D(1-1/p)$ and the other exit rate exceeds
+$(D-\chi)(1-1/p)$, with equality in the latter allowed exactly when
+$(\varkappa-1)(p-1)>1$. Here $\varkappa$ is the largest size of a
+Jordan block at a fastest eigenvalue. We obtain the orders of the
+superlevel volumes, including logarithmic factors at coincident
+thresholds, and a leading constant when a single centre dominates.
+At $\lambda_j=D$ with the other rate above $D-\chi$, the density
+of mode $j$ is bounded if and only if $A$ has a real eigenvalue.
+We also decide boundedness at the other threshold and prove
+the local boundedness conjecture for two planar diagonal flows.
+
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $A$ be a real $d\times d$ matrix whose eigenvalues have negative real parts, let $c_0,c_1\in\R^d$, and put $\Phi_i^t(x)=c_i+e^{tA}(x-c_i)$. Let $(I_t)$ be the Markov chain on $\{0,1\}$ which leaves state $i$ at rate $\lambda_i>0$, and let $\dot X_t=A(X_t-c_{I_t})$. We assume throughout that
+\begin{equation}\label{eq:C}
+c,\ Ac,\ \dots,\ A^{d-1}c \ \text{ span }\ \R^d,\qquad c=c_1-c_0 .
+\end{equation}
+Then $(X_t,I_t)$ has a unique stationary law, its position is bounded, and the restrictions of the law to the two labels have densities $\rho_0,\rho_1$ \cite{BH12,BLMZ15,BB25,Sh26}. Put
+\[
+D=-\operatorname{tr}A,\qquad \chi=\max\{-\operatorname{Re}\zeta:\ \zeta\in\operatorname{spec}A\},\qquad \theta=1-\frac1p ,
+\]
+with $\theta=1$ for $p=\infty$. Put $B=D-\chi$. The size of the
+largest Jordan block over $\C$ at an eigenvalue of real part $-\chi$
+will be denoted by $\varkappa$, and we write $h=\varkappa-1$.
+
+\begin{theorem}\label{thm:main}
+Let $\{i,j\}=\{0,1\}$.
+\begin{enumerate}
+\item[(a)] For $1<p\le\infty$, if $\lambda_j>D\theta$ and
+$\lambda_i>B\theta$, then $\rho_j\in L^p(\R^d)$.
+\item[(b)] For $1<p<\infty$, outside the strict range in (a),
+$\rho_j\in L^p(\R^d)$ if and only if
+\[
+ \lambda_j>D\theta,\qquad \lambda_i=B\theta,\qquad h(p-1)>1 .
+\]
+\item[(c)] Suppose $\lambda_j=D$ and $\lambda_i>B$. If $A$ has
+a real eigenvalue, then $\rho_j$ is bounded. Otherwise, near $c_j$,
+$\rho_j(x)$ is bounded above and below a.e.\ by positive multiples
+of $\log(1/|x-c_j|)$.
+\end{enumerate}
+\end{theorem}
+
+When $A$ is diagonalizable, both inequalities are strict for finite
+$p>1$. In the plane with eigenvalues $-\alpha<-\beta<0$ the
+conditions are $\lambda_j>(\alpha+\beta)\theta$ and
+$\lambda_i>\beta\theta$. Part (c) settles
+\cite[Open problem~1]{Sh26} on boundedness at the first threshold.
+
+For Malrieu's example
+\cite[Example~4.7]{Mal15}, where $A$ has rows $(-1,-1)$ and
+$(1,-1)$, the inequalities read $\lambda_j>2\theta$ and
+$\lambda_i>\theta$. For $\lambda_0=0.6$, $\lambda_1=5$ one has
+$\rho_1\in L^p$ exactly for $p<5/2$, while $\rho_0\in L^p$
+exactly for $p<10/7$. Now take
+\[
+ A=\begin{pmatrix}-1&1\\0&-1\end{pmatrix},\qquad
+ c_1-c_0=(0,1)^{\mathsf T},\qquad \lambda_0=0.6,\quad\lambda_1=5.
+\]
+The same two thresholds occur, but $\rho_1$ now belongs to $L^{5/2}$.
+
+The asymmetry has a geometric explanation. With probability
+$e^{-\lambda_i T}$ a stay in mode $i$ lasts at least $T$, contracting a
+ball to an ellipsoid about $c_i$. The next flow drags this ellipsoid
+along the orbit of $c_i$. The volume it sweeps in one unit of time
+is at most a constant times $e^{-BT}(1+T)^h$, where the polynomial
+comes from the fastest Jordan block. To see that this volume also
+gives the right scale for upper bounds on the density, we will use
+several switch times together.
+
+\begin{theorem}\label{thm:bounded}
+The density $\rho_j$ belongs to $L^\infty$ if and only if both
+of the following conditions hold.
+\begin{enumerate}
+\item[(i)] $\lambda_j>D$, or $\lambda_j=D$ and $A$ has a real eigenvalue.
+\item[(ii)] $\lambda_i>B$, or $\lambda_i=B$ and one of the following
+is true.
+\begin{itemize}
+\item $A$ has a real eigenvalue, except when $-\chi$ is simple,
+is the only real eigenvalue and all other eigenvalues have real
+part strictly greater than $-\chi$.
+\item $A$ has no real eigenvalue and $\varkappa\ge3$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+For instance at $\lambda_i=B$ and $\lambda_j>D$, a real eigenvalue
+$-2$ and a pair $-1\pm\mathrm i$ give an unbounded density. Replacing
+that pair by $-2\pm\mathrm i$ gives a bounded density, taking the
+rates relative to the new $B,D$.
+In dimension two, $B$ is the smaller contraction rate. For a real
+spectrum the two conditions are just $\lambda_j\ge D$ and
+$\lambda_i\ge B$. For nonreal eigenvalues both inequalities are
+strict. In the real case we can also separate the two singularities.
+
+\begin{theorem}\label{thm:plane}
+In dimension two with real eigenvalues $-\alpha,-\beta$,
+$\alpha\ge\beta>0$, the density $\rho_j$ is essentially bounded
+outside every neighbourhood of $c_j$ if and only if
+$\lambda_i\ge\beta$, for every $\lambda_j>0$. For $1<p<\infty$,
+membership in $L^p$ outside every neighbourhood of $c_j$ holds
+precisely when $\lambda_i>\beta\theta$ or
+$\lambda_i=\beta\theta$ and $h(p-1)>1$.
+\end{theorem}
+
+Thus the conjecture and the critical cases in
+\cite[Remark~1]{BHLM21} for the planar diagonal model have affirmative
+answers. Section~\ref{sec:plane} explains why this local criterion
+cannot extend to higher dimensions without another condition.
+
+\subsection*{Earlier results}
+Malrieu asked about the regularity of the densities in the rotating
+example \cite[Open question~4]{Mal15}. For a single real coordinate
+Bakhtin, Hurth and Mattingly \cite{BHM15} describe the singularities.
+For the planar diagonal model Bakhtin, Hurth, Lawley and Mattingly
+proved that $\rho_0$ is unbounded near $c_0$ if $\lambda_0<\alpha+\beta$
+and along a boundary curve if $\lambda_1<\beta$
+\cite[Theorem~1]{BHLM21}. They proved boundedness when
+$\lambda_0>\alpha+\beta$ and $\lambda_1>\beta$ and boundedness away
+from $c_0$ when both rates exceed $\beta$
+\cite[Theorem~2]{BHLM21}. Theorems~\ref{thm:bounded}
+and~\ref{thm:plane} settle the equality cases and remove the local
+restriction on $\lambda_0$.
+
+Bena\"im and Bichard \cite[Theorem~2.2]{BB25} obtained $C^k$
+densities when both rates exceed $D+k\chi$. Bena\"im and Tough's
+criterion for a density to be infinite on an invariant set applies
+at a centre in the interior of the support if its exit rate is at
+most $D$ \cite[Theorem~2.11]{BT25}. See also \cite{BT24}.
+The centres are interior points if $A$ has no real eigenvalue
+\cite[Lemma~5.1]{Sh26}.
+
+The pair of densities belongs to $L^p$, $1<p<\infty$, exactly when
+both rates exceed $D\theta$, and $\lambda_j\le D\theta$ precludes
+$\rho_j\in L^p$ \cite[Theorem~1.1]{Sh26}. This leaves the case
+$\lambda_j>D\theta\ge\lambda_i$ for a single density.
+The corresponding question for at least three modes is posed in
+\cite[Open problem~3]{Sh26m}, where the pair criterion is extended
+to the entire family. For a particular planar system with different
+matrices a single density is treated in \cite[Proposition~5.1]{Sh26d}.
+For two rotating contractions, \cite[Open problem~2]{Sh26t} asks about
+the faster mode in $W^{s,p}$ for $s>0$. Theorem~\ref{thm:main}
+treats the case of zero derivatives.
+
+\subsection*{Distribution functions}
+Define $\sigma_j=\lambda_j/D$, $\tau_i=\lambda_i/B$, with
+$\tau_i=\infty$ for $d=1$, and suppose that
+$\min(\sigma_j,\tau_i)<1$. Write
+\[
+ q=(1-\min(\sigma_j,\tau_i))^{-1},\qquad a=h(q-1),\qquad
+ F_f(L)=|\{x:f(x)>L\}|.
+\]
+Here $|\cdot|$ denotes Lebesgue measure. The symbol $\asymp$ means
+bounds in both directions by fixed positive multiples. To state a leading
+constant choose
+\[
+ P=\int_0^\infty e^{tA^{\mathsf T}}e^{tA}\,dt,\qquad
+ \Sigma=\{y:y^{\mathsf T}Py=1\},\qquad
+ d\nu(y)=|Ay\cdot\mathbf n(y)|\,dS(y),
+\]
+where $\mathbf n$ is the unit outward normal and $dS$ is surface
+measure, counting measure for $d=1$.
+
+\begin{theorem}\label{thm:tail}
+As $L\to\infty$ the following estimates hold.
+\begin{enumerate}
+\item[(i)] If $\tau_i<\sigma_j$, then
+$F_{\rho_j}(L)\asymp L^{-q}(\log L)^{-a}$.
+\item[(ii)] If $\tau_i=\sigma_j$, then
+\[
+ F_{\rho_j}(L)\asymp L^{-q}\sum_{k=1}^{\lfloor\log L\rfloor}k^{-a}.
+\]
+\item[(iii)] If $\sigma_j<\tau_i$, or if $\sigma_j=\tau_i$ and $a>1$,
+then, with
+\[
+ G_j(y)=\lambda_i\int_{\R}e^{-(D-\lambda_j)t}
+                  \rho_i(c_j+e^{tA}y)\,dt ,
+\]
+we have
+\[
+ \lim_{L\to\infty}L^q F_{\rho_j}(L)
+ =\frac{1}{D}\int_\Sigma G_j^q\,d\nu\in(0,\infty).
+\]
+\end{enumerate}
+\end{theorem}
+
+In (ii) the extra factor has order $(\log L)^{1-a}$ for $a<1$,
+order $\log\log L$ for $a=1$, and order one for $a>1$. In particular
+a density can fail to be in weak $L^q$ when the thresholds coincide.
+For $A=-rI+K$ with $K$ skew-symmetric, the orbits in (iii) are
+contracting spirals. Averaging the last-switch identity along them over
+angles gives the radial identity of \cite[(3)]{Sh26t}.
+Corollary~\ref{cor:joint} gives the leading constant for the sum of
+the two densities even when the exit rates coincide. For unbounded
+densities belonging to every finite $L^p$,
+Corollary~\ref{cor:light} describes exponential and double exponential
+tails.
+
+We first prove the strict range by bounding time spent in small
+ellipsoids. At the critical rate of a centre a real eigenvector gives
+a scalar coordinate in which the other mode spends little time near
+the boundary. At the other threshold we fix the total time of a finite
+number of switches. The separate dependence of the displacement on
+their times lets us estimate its Jacobian even when two or more
+switches nearly coincide. To pass from finite exponents to boundedness,
+we keep one additional switch time and estimate the part of the orbit
+that can lie in the support of the stationary law.
+
+\section{Stationary law and a bound by ellipsoids}\label{sec:setting}
+
+We translate so that $c_0=0$ and $c_1=c$, and put $K_0=\{|x|\le M_0\}$ with $M_0=\int_0^\infty|e^{vA}Ac|\,dv$. Write $\mu_i(E)=\PP(X\in E,\ I=i)$ at stationarity. Its total masses are $\pi_i=\lambda_{1-i}/(\lambda_0+\lambda_1)>0$, it is carried by $K_0$, and it has the densities $\rho_i$ \cite[Proposition~2.1]{BB25}, \cite[Theorem~1.1(a)]{Sh26}. We use the identity of the last switch \cite[Lemma~2]{BHM15}, \cite[Lemma~2.2]{Sh26}: for $\{i,j\}=\{0,1\}$,
+\begin{equation}\label{eq:lastm}
+\mu_j(E)=\lambda_i\int_0^\infty e^{-\lambda_jt}\,\mu_i(\Phi_j^{-t}E)\,dt ,
+\end{equation}
+and consequently, for a.e.\ $x$,
+\begin{equation}\label{eq:last}
+\rho_j(x)=\lambda_i\int_0^\infty e^{(D-\lambda_j)t}\rho_i(\Phi_j^{-t}x)\,dt .
+\end{equation}
+We fix a nonzero $\ell\in\C^d$, read as a linear form, with $\ell A=\zeta\ell$ and $\operatorname{Re}\zeta=-\chi$, and we put $\varphi_k(x)=|\ell(x-c_k)|$. Since $\ell A^mc=\zeta^m\ell c$, condition \eqref{eq:C} gives $\ell c\ne0$.
+
+\subsection*{A bound by small ellipsoids}
+
+Let $B_R$ be the closed ball of radius $R$ about $0$. From here on $C$ and $C'$ are constants, possibly different from line to line, which do not depend on $n$ or $z$. The following is a form of the splitting of Bena\"im and Bichard \cite[Lemma~3.3]{BB25}.
+
+\begin{lemma}\label{lem:ell}
+Let $\lambda=\min(\lambda_0,\lambda_1)$ and $0<\gamma<\lambda$. There are $T,R,H>0$ and positive measures $\nu_n$, $n\ge0$, of mass at most $2e^{-\gamma nT}$, such that for $m=0,1$ and a.e.\ $x$,
+\begin{equation}\label{eq:ell}
+\rho_m(x)\le H\sum_{n\ge0}e^{nTD}\int 1_{E_n}(x-z)\,\nu_n(dz),\qquad E_n=e^{nTA}B_R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $T>0$, put $M=e^{TA}$, and let $M_\#f=|\det M|^{-1}f(M^{-1}\cdot)$ be the push-forward of densities. We have $X_T=MX_0+Z_T$, where $Z_T$ depends only on the labels. With $\kappa_{lm}(E)=\PP(Z_T\in E,\ I_T=m\mid I_0=l)$, stationarity reads $\mu_m=\sum_l\kappa_{lm}*M_\#\mu_l$. Split $\kappa_{lm}$ according to whether the number of switches in $[0,T]$ is less than $d$ or not. The part with at least $d$ switches has a density $k_{lm}\in L^1$: by \eqref{eq:C} the derivative of $Z_T$ with respect to the switch times has rank $d$ a.e. \cite[Lemma~4.1]{Sh26}. The other parts have total mass at most $q_T=e^{-\lambda T}\sum_{n<d}(\max(\lambda_0,\lambda_1)T)^n/n!$. Choose $T$ so large that $q_T\le e^{-\gamma T}/2$, and continuous functions $f_{lm}$ of compact support with $\sum_m\|k_{lm}-f_{lm}\|_1\le e^{-\gamma T}/2$ for each $l$. Let $\beta_{lm}=\kappa_{lm}-f_{lm}\,dz$, so that $\sum_m\|\beta_{lm}\|\le e^{-\gamma T}$, and set
+\[
+(Wv)_m=\sum_lf_{lm}*M_\#v_l,\qquad (\Delta v)_m=\sum_l\beta_{lm}*M_\#v_l .
+\]
+Then $\mu=W\mu+\Delta\mu$, so $\mu=\sum_{n<N}\Delta^nW\mu+\Delta^N\mu$, and the total variation of $\Delta^N\mu$ is at most $e^{-\gamma NT}$. Hence $\rho=\sum_{n\ge0}\Delta^nW\mu$ in $L^1$. The pair $\eta=W\mu$ is bounded and supported in a ball, say $|\eta_l|\le H\,1_{B_R}$.
+
+Let $|\Delta|$ be defined as $\Delta$ with $|\beta_{lm}|$ in place of $\beta_{lm}$. Since $M_\#(\nu*h)=(M_\#\nu)*(M_\#h)$, induction gives $(|\Delta|^nh)_m=\sum_l\nu^n_{lm}*M^n_\#h_l$ with positive measures $\nu^n_{lm}$ satisfying $\sum_m\|\nu^n_{lm}\|\le e^{-\gamma nT}$ for each $l$. Put $\nu_n=\sum_{l,m}\nu^n_{lm}$. As $M^n_\#1_{B_R}=e^{nTD}1_{E_n}$ and $\rho_m\le\sum_n(|\Delta|^n|\eta|)_m$, we get \eqref{eq:ell}.
+\end{proof}
+
+\section{The strict inequalities and the first critical rate}\label{sec:time}
+
+\subsection*{Time spent along an orbit}
+
+Let $k\in\{0,1\}$. We call a Lipschitz function $\varphi\ge0$ on $\R^d$ \emph{adapted to $k$} if $\varphi(\Phi_k^{-t}x)=e^{\chi t}\varphi(x)$ for all $t$ and $x$, and if for every $R>0$ there is $C_R$ such that $\varphi(z+e^{sA}B_R)$ lies in an interval of length $C_Re^{-\chi s}$ for all $z\in\R^d$ and $s\ge0$. The function $\varphi_k$ is adapted to $k$, since $\ell e^{tA}=e^{t\zeta}\ell$. If $A=-aI+K$ with $K^{\mathsf T}=-K$, then $|x-c_k|$ is also adapted to $k$, since $|e^{tA}v|=e^{-at}|v|$.
+
+\begin{lemma}\label{lem:time}
+Let $\varphi$ be adapted to $k$, let $\delta,\tau>0$ and $m\in\{0,1\}$, and define
+\[
+U(x)=\int_0^\tau\rho_m(y_t)\,1_{\{\varphi(y_t)\ge\delta\}}\,dt,\qquad y_t=\Phi_k^{-t}x .
+\]
+If $1<p\le\infty$ and $\min(\lambda_0,\lambda_1)>(D-\chi)\theta$, then $U\in L^p(\R^d)$.
+\end{lemma}
+
+\begin{proof}
+Choose $\gamma$ strictly between $(D-\chi)\theta$ and $\min(\lambda_0,\lambda_1)$ and apply Lemma~\ref{lem:ell}. Then
+\[
+U(x)\le H\sum_{n\ge0}e^{nTD}\int F_{n,z}(x)\,\nu_n(dz),\qquad F_{n,z}(x)=\int_0^\tau 1_{z+E_n}(y_t)\,1_{\{\varphi(y_t)\ge\delta\}}\,dt .
+\]
+Here $\varphi(y_t)=e^{\chi t}\varphi(x)$ increases in $t$, at a speed which is at least $\chi\delta$ where $\varphi(y_t)\ge\delta$. At the times counted in $F_{n,z}(x)$ it lies in an interval of length $C_Re^{-\chi nT}$. Hence
+\[
+F_{n,z}(x)\le\frac{C_R}{\chi\delta}\,e^{-\chi nT}.
+\]
+On the other hand $|\Phi_k^tE|=e^{-Dt}|E|\le|E|$ for measurable $E$, so
+\[
+\int_{\R^d}F_{n,z}\,dx\le\int_0^\tau|\Phi_k^t(z+E_n)|\,dt\le\tau|B_R|e^{-nTD}.
+\]
+By H\"older's inequality $\|F_{n,z}\|_p\le Ce^{-nT(\chi\theta+D(1-\theta))}$, uniformly in $z$. Minkowski's inequality gives
+\[
+\|U\|_p\le C'\sum_{n\ge0}e^{nT((D-\chi)\theta-\gamma)}<\infty .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:away}
+Let $\varphi$ be adapted to $k$, $\delta>0$, $1<p\le\infty$ and $\min(\lambda_0,\lambda_1)>(D-\chi)\theta$. Then $\rho_k1_{\{\varphi\ge\delta\}}\in L^p(\R^d)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi(x)\ge\delta$ and $y_t=\Phi_k^{-t}x$. Then $\varphi(y_t)\ge\delta e^{\chi t}$. Since $\varphi$ is bounded on $K_0$, there is $\tau$, independent of $x$, such that $y_t\notin K_0$ for $t>\tau$. So the integral in \eqref{eq:last}, written for $j=k$, is over $[0,\tau]$, and $\rho_k(x)$ is at most a constant times the function $U(x)$ of Lemma~\ref{lem:time} with $m=1-k$.
+\end{proof}
+
+\begin{remark}
+If $-\chi$ is an eigenvalue of $A$, take $\ell$ real. For any $A$ the stationary law is carried by the compact set of points $x=-\int_0^\infty e^{vA}Ac\,h(v)\,dv$ with measurable $0\le h\le1$, by solving the stationary equation
+from time $-T$ to zero and letting $T\to\infty$ (compactness also
+follows by weak star compactness in $L^\infty$). For a real fastest
+left eigenvector this gives $\ell x=\ell c\int_0^\infty\chi e^{-\chi v}h(v)\,dv$. So on this set $\varphi_k$ vanishes only at $c_k$. If $\min(\lambda_0,\lambda_1)>(D-\chi)\theta$, Lemma~\ref{lem:away} then says that $\rho_k$ is in $L^p$ outside every neighbourhood of $c_k$. For the planar diagonal model and $p=\infty$ this is \cite[Theorem~2(2)]{BHLM21}.
+\end{remark}
+
+\subsection*{The strict inequalities}
+
+We combine the two lemmas above with the identity of the last switch.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+The two hypotheses give $\min(\lambda_0,\lambda_1)>(D-\chi)\theta$. Put $\delta=|\ell c|/3$. Since $|\varphi_0-\varphi_1|\le|\ell c|$ and $\varphi_0+\varphi_1\ge|\ell c|$, every $x$ with $\varphi_j(x)<\delta$ has $\varphi_i(x)>\delta$. Write
+\[
+\rho_i=u+v,\qquad u=\rho_i1_{\{\varphi_j<\delta\}},\qquad v=\rho_i1_{\{\varphi_j\ge\delta\}} .
+\]
+Then $u\le\rho_i1_{\{\varphi_i\ge\delta\}}$, so $u\in L^p$ by Lemma~\ref{lem:away}.
+
+For $f\ge0$ put $Jf(x)=\lambda_i\int_0^\infty e^{(D-\lambda_j)t}f(\Phi_j^{-t}x)\,dt$, so that $\rho_j=Ju+Jv$ by \eqref{eq:last}. Since $\|f\circ\Phi_j^{-t}\|_p=e^{-Dt/p}\|f\|_p$ and $\lambda_j>D\theta$,
+\begin{equation}\label{eq:J}
+\|Jf\|_p\le\frac{\lambda_i}{\lambda_j-D\theta}\,\|f\|_p .
+\end{equation}
+Hence $Ju\in L^p$. The function $v$ need not be in $L^p$. Put $J_1v(x)=\lambda_i\int_0^1e^{(D-\lambda_j)t}v(\Phi_j^{-t}x)\,dt$ and $Vg=e^{D-\lambda_j}\,g\circ\Phi_j^{-1}$. Cutting the time integral at the integers gives
+\[
+Jv=\sum_{n\ge0}V^nJ_1v .
+\]
+Here $J_1v$ is at most a constant times the function of Lemma~\ref{lem:time} with $k=j$, $m=i$, $\varphi=\varphi_j$ and $\tau=1$, so $J_1v\in L^p$. Also $\|Vg\|_p=e^{D\theta-\lambda_j}\|g\|_p$, and $D\theta<\lambda_j$. Therefore $Jv\in L^p$.
+\end{proof}
+
+\subsection*{The critical rate of a mode}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+Assume $\lambda_j=D$ and $\lambda_i>D-\chi$. First,
+\[
+ H(x):=\lambda_i\int_0^1\rho_i(\Phi_j^{-t}x)\,dt
+\]
+is essentially bounded and compactly supported. Indeed, use the split
+$\rho_i=u+v$ in the proof of part (a). The function $u$ is bounded by
+Lemma~\ref{lem:away}, and the integral of $v$ is bounded by
+Lemma~\ref{lem:time}. Both lemmas apply at $p=\infty$ since only the
+inequalities with $D-\chi$ are needed. Thus
+$\rho_j(x)=\sum_{m\ge0}H(\Phi_j^{-m}x)$ a.e. If the $m$th term is
+nonzero then $|x-c_j|\le C e^{-bm}$ for some $b>0$, by stability of $A$.
+Consequently
+\[
+ \rho_j(x)\le C'\big(1+\log^+(1/|x-c_j|)\big)\qquad\text{a.e.}
+\]
+If $A$ has no real eigenvalue the matching logarithmic lower bound
+near $c_j$ is \cite[Theorem~1.3(c)]{Sh26}.
+
+Now suppose $A$ has a real eigenvalue $-r$. Take a real left eigenvector
+$w$ and put $z(x)=w(x-c_j)/w(c_i-c_j)$. The denominator is nonzero by
+cyclicity. The two flows in this coordinate are
+\[
+ z(\Phi_j^t x)=e^{-rt}z(x),\qquad
+ z(\Phi_i^t x)=1-e^{-rt}(1-z(x)).
+\]
+Both stationary densities are supported in the strip $0\le z\le1$,
+by the stationary integral representation in Section~\ref{sec:time}.
+
+For functions supported in this strip put
+\[
+ (Qf)(y)=\lambda_j\int_0^\infty e^{(D-\lambda_i)s}
+                f(\Phi_i^{-s}y)\,ds,\qquad Q\rho_j=\rho_i .
+\]
+For $0<z(y)<\delta\le1/2$ the integrand vanishes after time
+$-r^{-1}\log(1-z(y))\le 2z(y)/r$. It follows that
+\[
+ |Qf(y)|\le C z(y)\|f\|_\infty .
+\]
+Use the part of the last-switch integral close to the edge of the strip
+to define an operator
+\[
+ \mathcal R f(x)=\lambda_i\int_0^\infty
+       1_{\{0<z(y_t)<\delta\}}(Qf)(y_t)\,dt,\qquad y_t=\Phi_j^{-t}x .
+\]
+It preserves support in the strip. Since $z(y_t)=e^{rt}z(x)$,
+$\|\mathcal R f\|_\infty\le C'\delta\|f\|_\infty$. Also, by the two Jacobians,
+\[
+ \|\mathcal R f\|_1\le\frac{\lambda_i}{D}
+         \|1_{\{0<z<\delta\}}Q|f|\|_1
+ \le\frac{\lambda_i\lambda_j}{D}\int_0^{2\delta/r}
+         e^{-\lambda_i s}\,ds\,\|f\|_1.
+\]
+Fix $\delta$ small enough for both operator norms to be below one.
+
+The rest $g=\rho_j-\mathcal R\rho_j$ is nonnegative and integrable.
+It is bounded as well. Indeed the times with $\delta\le z(y_t)\le1$
+form an interval of length at most $r^{-1}\log(1/\delta)$. Cover this
+interval by a bounded number of unit intervals with integer endpoints.
+Each contributes at most $\|H\|_\infty$ a.e., using all the countably
+many compositions with $\Phi_j^{-m}$ on a common set of full measure.
+The boundary hyperplanes have measure zero. Hence
+$\sum_{n\ge0}\mathcal R^n g$ converges both in $L^1$ and in $L^\infty$.
+The $L^1$ limit is $\rho_j$, proving boundedness.
+\end{proof}
+
+\section{The two most recent holding times}\label{sec:blocks}
+
+Assume $d\ge2$ and write
+\[
+ B=D-\chi>0,\qquad h=\varkappa-1,\qquad
+ U(T)=e^{\chi T}(1+T)^h .
+\]
+For $T\ge0$,
+\begin{equation}\label{eq:growth}
+ |e^{-TA}Ac|\asymp\|e^{-TA}\|\asymp U(T).
+\end{equation}
+Indeed $Ac$ is cyclic, since $A$ is invertible. For any matrix $M$
+commuting with $A$ we have $\|M\|\le C|MAc|$ by expanding vectors in
+the fixed basis $Ac,\ldots,A^dc$. The estimate of the norm follows
+from the Jordan form. We also fix $b>0$ smaller than the smallest
+contraction rate, so that $\|e^{TA}\|\le C e^{-bT}$.
+
+Fix the label $j$ and let $i$ be the other label. Apply the last-switch
+identity twice. Denote by $H_n$ the part of $\rho_j$ in which the time
+in $j$ is in $[0,1]$ and the preceding time in $i$ is in $[n,n+1]$.
+In terms of the push-forward of measures this means
+\begin{equation}\label{eq:pieces}
+ H_n\,dx=\lambda_i\lambda_j
+ \int_0^1\int_n^{n+1} e^{-\lambda_j u-\lambda_i v}
+       (\Phi_j^u\circ\Phi_i^v)_\#\mu_j\,dv\,du .
+\end{equation}
+Put $H=\sum_{n\ge0}H_n$ and $Vf=e^{D-\lambda_j}f\circ\Phi_j^{-1}$.
+Then
+\begin{equation}\label{eq:series}
+ \rho_j=\sum_{m\ge0}V^mH,\qquad
+ M_n=e^{-\lambda_i n},\qquad W_n=e^{-Bn}(1+n)^h .
+\end{equation}
+Thus $M_n$ is proportional to the mass of $H_n$. We will show that
+$W_n$ is its effective volume.
+
+\begin{lemma}\label{lem:volume}
+There are compact sets $S_n$ supporting $H_n$ with $|S_n|\le CW_n$.
+All $S_n$ lie in a fixed ball. For large $n$ they are bounded away
+from $c_j$, uniformly in $n$.
+\end{lemma}
+
+\begin{proof}
+For $v\in[n,n+1]$ we have
+$\Phi_i^v K_0\subset c_i+e^{nA}B_R$ for a fixed $R$. Take the union
+of the images of this ellipsoid by $\Phi_j^u$, $0\le u\le1$, as $S_n$.
+It tends in Hausdorff distance to the compact arc
+$\{\Phi_j^u c_i:0\le u\le1\}$, which misses $c_j$.
+Put $\sigma=\|e^{-nA}\|^{-1}$. During time at most $\sigma$ a point
+of the ellipsoid moves by at most $C\sigma$, which belongs as a
+displacement to $e^{nA}B_C$. Subdivide $[0,1]$ into at most
+$1+1/\sigma$ such intervals. The whole union is covered by that many
+images of $c_i+e^{nA}B_{R+C}$ under volume-decreasing maps $\Phi_j^u$.
+Now apply \eqref{eq:growth}.
+\end{proof}
+
+The upper bound on a density requires more than its support volume.
+The following lemma gives an exponent \emph{above} the one being
+tested, even when one of the two rates is critical. We write
+$\theta_s=1-1/s$.
+
+\begin{lemma}\label{lem:gain}
+Suppose $1<q<\infty$, $\lambda_j\ge D\theta_q$ and
+$\lambda_i\ge B\theta_q$. There exists $s>q$ such that
+\begin{equation}\label{eq:gain}
+             \|H_n\|_s\le C M_n W_n^{-\theta_s}
+             \qquad(n\ge0).
+\end{equation}
+\end{lemma}
+
+We give the small-value estimate for the Jacobian first.
+
+\begin{lemma}\label{lem:sublevel}
+Let $\mathcal E$ be a fixed finite dimensional real space of functions
+analytic on a connected open neighbourhood of $[0,1]^d$. There are
+$C,\eta>0$ such that for $P\in\mathcal E$ with $\|P\|_\infty=1$
+on the cube,
+\[
+ |\{z\in[0,1]^d:|P(z)|\le u\}|\le Cu^\eta\qquad(0<u<1).
+\]
+Also $\|\nabla P\|_\infty\le C$.
+\end{lemma}
+
+\begin{proof}
+The gradient bound follows by equivalence of norms. At every point
+some directional derivative of some order $k\ge0$ is nonzero, by
+analyticity and the polarization identity. Compactness of the unit
+sphere of $\mathcal E$ times the cube gives a finite cover by products
+of neighbourhoods of functions and balls in space. On each product a
+fixed such derivative has absolute value bounded below by a positive
+constant. For $k=0$ this excludes the small values for small $u$.
+For $k>0$ cut the ball intersected with the cube into lines in the chosen
+direction. If a sublevel set on a line has length $l>0$, choose $k+1$
+points in it separated by at least $l/(3k)$. This is possible as $k$
+intervals of radius $l/(3k)$ cannot cover it. The divided difference
+at the points is bounded by $C_k u/l^k$ and equals the $k$th derivative
+at some intervening point divided by $k!$. Thus $l\le C u^{1/k}$.
+Integration and the finite cover give the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:gain}]
+We use $d$ switch times to gain a little integrability. The first gives
+a long curve of length comparable to $U(T)$ when the total time is $T$.
+The second will give exponential decay in the time preceding the two
+most recent stays.
+
+Choose an even integer $N\ge d+1$. Expand \eqref{eq:pieces} by the
+last-switch identity to a total of $N$ stays, so that the input is
+again $\rho_j$. Write their lengths in reverse chronological order as
+$u_1,\ldots,u_N$ and put $t_k=u_1+\cdots+u_k$, $T=t_N$. Let $l$ be the
+integer part of $T-t_2$. We have
+\[
+ 0\le t_1\le1,\qquad n\le t_2\le n+2,\qquad
+ n+l\le T\le n+l+3.
+\]
+The rate weight, including the fixed factors for the switches, is
+at most $C M_n e^{-\lambda l}$, where
+$\lambda=\min(\lambda_i,\lambda_j)$. The change to $t_1,\ldots,t_N$
+has determinant one. For fixed $T$, partition $t_1,\ldots,t_{N-1}$
+into unit boxes with integer left endpoints $a_k$. At most
+$C(1+l)^N$ boxes occur, since $t_k\in[n,T]$ for $k\ge2$.
+Keep only boxes meeting the domain. Thus $a_1=0$ up to null sets,
+$a_2\le n+2$ and every $a_k\le T$.
+We may enlarge each integration region to its whole box after bounding
+the weight, by positivity.
+
+Undo the final contraction by multiplying the position by $e^{-TA}$.
+Composing the affine flows gives the input position plus a constant
+and a sum of terms $\pm e^{-(T-t_k)A}c$, $1\le k<N$. Indeed, the
+successive differences of the centres are $\pm c$.
+Freeze $t_{d+1},\ldots,t_{N-1}$ and absorb their contributions in the
+constant. With $z_k=t_k-a_k$, the remaining averaging operator is
+\[
+ \mathcal Kf(y)=\int_{[0,1]^d} f(y-F(z))\,dz,\qquad
+ F(z)=\sum_{k=1}^d \pm e^{-(T-a_k)A} e^{z_kA}c .
+\]
+Translations preserve all norms. In the estimates below $f$ is supported
+in $K_0$.
+
+Write $v_k(z_k)=\partial_k F(z)$, $P=\det(v_1,\ldots,v_d)$ and
+$\Lambda=\max|P|$. We have
+\begin{equation}\label{eq:jac}
+                     \Lambda\ge c_* U(T)e^{bl}
+\end{equation}
+with $c_*>0$ independent of the box. To see this, the first column has
+length comparable to $U(T)$ by \eqref{eq:growth}. Given any proper
+subspace, choose a unit vector $w$ perpendicular to it. The vectors
+$e^{zA}Ac$, $0\le z\le1$, span $\R^d$, as follows by differentiating
+at zero. By compactness the maximum of their absolute scalar products
+with any unit vector is bounded below uniformly. Hence
+\[
+ \max_{z_k}|w\cdot v_k(z_k)|\ge c_*\big|e^{-(T-a_k)A^{\mathsf T}}w\big|
+                  \ge c'_*e^{b(T-a_k)}.
+\]
+Choose columns successively, using the span of the preceding ones.
+For the second column $T-a_2\ge l-2$, which gives \eqref{eq:jac}.
+
+The functions $P/\Lambda$ lie in a fixed finite dimensional analytic
+space, spanned by products of entries of $e^{z_kA}$, one for each
+variable. For $\delta=2^{-m}$, $m\ge0$, restrict $\mathcal K$ to
+$\delta/2<|P|/\Lambda\le\delta$ and call the result $\mathcal K_\delta$.
+The omitted zero set is null by Lemma~\ref{lem:sublevel}. The estimates
+we need are
+\begin{align}
+ \|\mathcal K_\delta f\|_1&\le C\delta^\eta\|f\|_1,\label{eq:k1}\\
+ \|\mathcal K_\delta f\|_\infty&\le C U(T)^{-1}\|f\|_\infty,\label{eq:kinf}\\
+ \|\mathcal K_\delta f\|_\infty&\le
+ C\delta^{-d-1}\Lambda^{-1}\|f\|_1.\label{eq:kjac}
+\end{align}
+The first is Fubini and the small-value bound. For \eqref{eq:kinf}
+hold all variables except $z_1$ fixed. The derivative $v_1$ has length
+at least $c_* U(T)$, and its derivative has length at most $C U(T)$.
+On each of a bounded number of subintervals its projection on some
+unit vector is at least $c_*U(T)/2$. The curve therefore spends time
+at most $C/U(T)$ in any translate of $-K_0$.
+
+For \eqref{eq:kjac}, subdivide into at most $C\delta^{-d}$ small cubes
+of side at most $c'\delta$. On each one meeting the indicated level,
+$P$ has constant strict sign, by the gradient bound and small enough
+$c'$. The map $F$ is injective there. Indeed the $k$th column of the
+matrix taking a difference $z-z'$ to $F(z)-F(z')$ can be taken to be
+the average of $v_k$ between $z_k$ and $z'_k$ (or its value if they
+agree). By multilinearity its determinant is the average of $P$ over
+the corresponding product of intervals, and has the same strict sign.
+The change of variables on each cube gives \eqref{eq:kjac}.
+
+Choose $1<r<q$. The strict inequalities in Theorem~\ref{thm:main}(a)
+at $r$ give $\rho_j\in L^r$. Interpolating \eqref{eq:k1} and
+\eqref{eq:kinf} on inputs supported in $K_0$ gives
+$\|\mathcal K_\delta f\|_r\le
+ C\delta^{\eta/r}U(T)^{-\theta_r}\|f\|_r$.
+Use $\|f\|_1\le C\|f\|_r$ in \eqref{eq:kjac}. For $s>q$ the inequality
+$\|g\|_s\le\|g\|_r^{r/s}\|g\|_\infty^{1-r/s}$ and \eqref{eq:jac} yield
+\[
+ \|\mathcal K_\delta f\|_s\le
+ C\delta^{(\eta-(d+1)(s-r))/s}
+ U(T)^{-\theta_s} e^{-b(1-r/s)l}\|f\|_r .
+\]
+First choose $r$ sufficiently close to $q$ from below, then $s$ sufficiently
+close from above, so that
+\[
+        (d+1)(s-r)<\eta,\qquad
+        B(\theta_s-\theta_q)< b(1-r/s).
+\]
+The first condition permits summation in $\delta$. Restoring the
+contraction multiplies the density norm by $e^{D\theta_s T}$.
+Since $T\in[n+l,n+l+3]$, we have
+$e^{D\theta_s T}U(T)^{-\theta_s}
+\le C W_n^{-\theta_s} e^{B\theta_s l}$.
+Integrate in the frozen variables and $T$, and sum over boxes.
+The remaining sum over $l$ is bounded by
+\[
+ C M_nW_n^{-\theta_s}\|\rho_j\|_r
+ \sum_{l\ge0}(1+l)^N
+       \exp\big((B\theta_s-\lambda-b(1-r/s))l\big).
+\]
+The series converges by the second condition and $\lambda\ge B\theta_q$.
+\end{proof}
+
+\section{Distribution functions at the critical exponent}\label{sec:tails}
+
+We use the notation of Theorem~\ref{thm:tail}, for now with $d\ge2$.
+Thus $\lambda_j\ge D\theta_q$ and $\lambda_i\ge B\theta_q$.
+
+
+\begin{lemma}\label{lem:localtail}
+If $\lambda_i>B\theta_q$, then $H\in L^s$ for some $s>q$.
+If $\lambda_i=B\theta_q$, then for every fixed integer $n_0\ge0$,
+\[
+ F_{\sum_{n\ge n_0}H_n}(L)
+                \asymp L^{-q}(\log L)^{-a}\qquad(L\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+In the strict case shrink $s$ in Lemma~\ref{lem:gain} if necessary
+so that $B\theta_s<\lambda_i$. Estimate \eqref{eq:gain} at the smaller
+exponent follows by interpolation with $\|H_n\|_1\asymp M_n$.
+Summing gives the first assertion.
+
+In the equality case put
+\[
+ Z_n=M_n/W_n=e^{Bn/q}(1+n)^{-h}.
+\]
+The ratio $Z_{n+1}/Z_n$ tends to $e^{B/q}>1$. Choose $n$ large with
+$Z_n\le L<Z_{n+1}$, so $n\asymp\log L$. Lemma~\ref{lem:gain} gives
+\[
+ \Big\|\sum_{k<n}H_k\Big\|_s\le C\sum_{k<n} Z_k W_k^{1/s}
+                  \le C' Z_n W_n^{1/s}
+\]
+since $1/s<1/q$ makes the summands grow geometrically.
+The rest has mass at most $C M_n$. Applying Chebyshev's inequality at
+$L/2$ to each part gives $F_H(L)\le C W_n$.
+Here $W_n=Z_n^{-q}(1+n)^{-a}$.
+
+Conversely, $\|H_n\|_1\ge c_* M_n$ and its support has volume at most
+$C W_n$. Choose $c'>0$ so small that at least half the mass is on
+$\{H_n>c' Z_n\}$. By H\"older's inequality and \eqref{eq:gain} this
+set has volume at least $c'' W_n$. Choosing the first large $n$ with
+$c'Z_n\ge L$ gives the lower bound, also after any fixed number of
+initial terms have been discarded.
+\end{proof}
+
+\begin{proof}[Proof of the order estimates in Theorem~\ref{thm:tail}]
+First let $\lambda_i=B\theta_q$ and $\lambda_j>D\theta_q$.
+The lower bound follows from $\rho_j\ge H$. Choose $\varepsilon>0$
+so small that $b_0=D-\lambda_j+\varepsilon<D/q$.
+By \eqref{eq:series}, with $c_*=1-e^{-\varepsilon}$,
+\[
+ F_{\rho_j}(L)\le\sum_{m\ge0} e^{-Dm}F_H(c_*L e^{-b_0m}).
+\]
+Indeed if the sum exceeds $L$, some term exceeds
+$c_*e^{-\varepsilon m}L$. For $b_0\le0$, Lemma~\ref{lem:localtail}
+and a geometric series give the desired upper bound. For $b_0>0$,
+use the same bound when $m\le(\log L)/(2b_0)$, where the logarithm
+of the argument is comparable to $\log L$. For larger $m$ use
+$F_H(x)\le Cx^{-q}$ for all $x>0$, by compact support and
+Lemma~\ref{lem:localtail}. The remaining series is
+$O(L^{-q-\varepsilon'})$ for some $\varepsilon'>0$.
+
+Next suppose that both equalities hold. Put
+$H^*=\sum_{n\ge n_0}H_n$ with $n_0$ large. By Lemma~\ref{lem:volume}
+the support of $H^*$ lies in a compact set away from $c_j$. The supports
+of $V^mH^*$ have bounded overlap, say at most $J$. Indeed, all sufficiently
+large positive iterates of $\Phi_j^1$ send that compact set into a ball
+about $c_j$ disjoint from it. Since $D-\lambda_j=D/q$,
+\begin{equation}\label{eq:overlap}
+ \frac1J\sum_{m\ge0} e^{-Dm}F_{H^*}(Le^{-Dm/q})
+ \le F_{\sum_m V^mH^*}(L)
+ \le \sum_{m\ge0} e^{-Dm}F_{H^*}(Le^{-Dm/q}/J).
+\end{equation}
+In either sum the terms whose argument exceeds a fixed large constant
+have total comparable to
+\[
+             L^{-q}\sum_{k=1}^{\lfloor\log L\rfloor} k^{-a}.
+\]
+This follows from Lemma~\ref{lem:localtail}, since consecutive logarithms
+of the arguments differ by $D/q$. The remaining terms total $O(L^{-q})$
+by bounded support and the geometric series.
+
+Finally $H-H^*$ is compactly supported and belongs to $L^s$ for some
+$s>q$. For any such nonnegative function $f$,
+$F_{\sum_m V^mf}(L)=O(L^{-q})$ in the present case. Indeed, cut the
+sum at $m_0=\lfloor(q/D)\log L\rfloor$. For $m\le m_0$ the $L^s$ norms
+are $e^{Dm(1/q-1/s)}\|f\|_s$, whose sum is $O(L^{1-q/s})$. For
+$m>m_0$ the union of supports has volume $O(L^{-q})$.
+This proves the order estimates by applying the two bounds at $L/2$.
+\end{proof}
+
+\subsection*{The leading constant at a centre}
+
+Here we include dimension one. Suppose $\lambda_j=D\theta_q$.
+For the matrix $P$ defining the section $\Sigma$ in
+Theorem~\ref{thm:tail}, $A^{\mathsf T}P+PA=-I$.
+Consequently, on every orbit away from zero the quadratic form
+decreases strictly from infinity to zero. In the coordinates
+\[
+ x=x_j(t,y)=c_j+e^{tA}y,\qquad t\in\R,\quad y\in\Sigma,
+\]
+the volume element is $e^{-Dt}\,dt\,d\nu(y)$. This follows by factoring
+$e^{tA}$ out of the column $e^{tA}Ay$ and the images of a basis
+of the tangent plane. This change of variables covers
+$\R^d\setminus\{c_j\}$ once.
+
+\begin{proof}[Proof of the limit in Theorem~\ref{thm:tail}]
+Put $b_j=D-\lambda_j=D/q>0$. By the last-switch identity we may use
+the version of the density given by
+\begin{align}
+ \rho_j(x_j(t,y))&=e^{b_j t} g(t,y),\label{eq:orbit}\\
+ g(t,y)&=\lambda_i\int_{-\infty}^t
+                   e^{-b_j u}\rho_i(x_j(u,y))\,du .\notag
+\end{align}
+As $t$ increases, $g(t,y)$ increases to $G_j(y)$.
+Writing $t=z+(\log L)/b_j$ and using monotone convergence gives
+\begin{align*}
+ L^q F_{\rho_j}(L)
+ &=\int_\Sigma\int_{\R}e^{-Dz}
+  1_{\{g(z+(\log L)/b_j,y)>e^{-b_j z}\}}\,dz\,d\nu(y)\\
+ &\longrightarrow \frac1D\int_\Sigma G_j(y)^q\,d\nu(y).
+\end{align*}
+The identity holds also with an infinite limit. The limit is positive,
+since otherwise \eqref{eq:orbit} would give $\mu_j=0$.
+
+It remains to prove finiteness when $\lambda_i>B\theta_q$, or when
+$\lambda_i=B\theta_q$ and $a>1$. Use $H$ of \eqref{eq:series}.
+In dimension one define it directly by restricting \eqref{eq:last} to
+$0\le t\le1$. Then $H$ is bounded. Indeed in the coordinate
+$x=c_0+(c_1-c_0)z$, $0<z<1$, the two joint densities with respect to
+$dz$ are
+\[
+ C z^{r_0-1}(1-z)^{r_1},\qquad
+ C z^{r_0}(1-z)^{r_1-1},\qquad
+ r_k=\lambda_k/D,\qquad C=1/\mathrm B(r_0,r_1)
+\]
+\cite[Example~4.6]{Mal15}. The singular term at $c_j$ cancels in
+$H=\rho_j-V\rho_j$. Near that end the difference is
+$O(|x-c_j|^{r_j})$, and away from it $0\le H\le\rho_j$ is bounded.
+
+For $d\ge2$, Lemmas~\ref{lem:gain} and~\ref{lem:localtail} give a
+decomposition $H=f_1+f_2$ where $f_1$ is compactly supported and in
+$L^s$ for some $s>q$, and $f_2$ is supported on a compact set away
+from $c_j$ and is in $L^q$. In the strict case take $f_2=0$.
+In the equality case take $f_2=H^*$ in \eqref{eq:overlap} and use
+$\int_2^\infty L^{-1}(\log L)^{-a}\,dL<\infty$.
+For $d=1$ take $f_1=H$, $f_2=0$.
+
+For almost every $(t,y)\in[0,1]\times\Sigma$, \eqref{eq:series}
+and \eqref{eq:orbit} at the times $t+n$ give, on taking $n\to\infty$,
+\begin{equation}\label{eq:bothways}
+ G_j(y)=\sum_{k\in\mathbb Z} e^{-b_j(t+k)}H(x_j(t+k,y)).
+\end{equation}
+All sufficiently negative terms vanish by compact support.
+Only a bounded number of terms involve $f_2$, and they are in $L^q$
+for $dt\,d\nu$. For $k\ge0$ the term from $f_1$ has $L^s$ norm at
+most $C e^{-(b_j-D/s)k}\|f_1\|_s$, by the volume element above.
+This is summable. Thus $G_j\in L^q(\Sigma,\nu)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+For $1<p<\infty$, the $p$th power of the norm is
+$p\int_0^\infty L^{p-1}F_{\rho_j}(L)\,dL$. Compact support handles
+small $L$. If either rate is below its stated threshold, the critical
+exponent of Theorem~\ref{thm:tail} is less than $p$, so this integral
+diverges. At the threshold it diverges whenever the own rate is
+critical, by \eqref{eq:orbit} and the positive limit (possibly infinite).
+When only the other rate is critical, the integral converges precisely
+for $h(p-1)>1$ by the first order estimate in Theorem~\ref{thm:tail}.
+\end{proof}
+
+\begin{corollary}\label{cor:joint}
+Let $\lambda=\min(\lambda_0,\lambda_1)<D$ and $q=D/(D-\lambda)$.
+Then
+\[
+ \lim_{L\to\infty} L^q\,|\{\rho_0+\rho_1>L\}|
+     =\frac1D\sum_{j:\lambda_j=\lambda}\int_\Sigma G_j^q\,d\nu .
+\]
+\end{corollary}
+
+\begin{proof}
+For each minimizing label the other rate strictly exceeds $B\theta_q$.
+Thus $H\in L^s$ for some $s>q$. Outside any ball about $c_j$ only
+finitely many terms in \eqref{eq:series} contribute, so $\rho_j$
+is in $L^s$ there. If the other label has larger rate, its density
+is in $L^s$ globally after decreasing $s>q$ if needed, by
+Theorem~\ref{thm:main}(a). Take disjoint balls about the minimizing
+centres. The parts of their densities inside their respective balls
+have disjoint supports. The remaining sum has superlevel volume
+$o(L^{-q})$ at every level $\varepsilon L$ with $\varepsilon>0$.
+Comparison at $L$ and $(1-\varepsilon)L$, followed by
+$\varepsilon\downarrow0$, proves the formula.
+\end{proof}
+
+\section{Boundedness at the other threshold}\label{sec:pointwise}
+
+We next treat the boundary $\lambda_i=B$, $\lambda_j\ge D$,
+$d\ge2$. Write $e=c_i-c_j$. The compact set in the remark in
+Section~\ref{sec:time} has the following description relative to $c_i$,
+\begin{equation}\label{eq:K}
+ K=c_i+\left\{\int_0^\infty e^{sA}Ae\,f(s)\,ds:
+                  f\text{ measurable},\ 0\le f\le1\right\}.
+\end{equation}
+Here $f$ represents time spent in label $j$. The set is convex and
+invariant under both forward flows. It is the support of each $\mu_k$.
+Indeed on any finite interval approximate the integral by using label
+$j$ for a fraction of each short subinterval equal to the mean of $f$
+there. The error tends to zero by uniform continuity of the kernel.
+Either end label may be prescribed at arbitrarily small cost, and
+nearby switching times have positive probability. The remaining effect
+of the initial position is uniformly small on $K$ for a long interval.
+This proves the support assertion by stationarity. By
+\cite[Proposition~2.1]{BB25}, the two densities have versions bounded
+below by positive constants on each compact subset of the interior of $K$.
+
+For $x\in\R^d$ consider all pairs
+\begin{equation}\label{eq:active}
+ 0\le u\le1,\quad n\le v\le n+1,\qquad
+ y_u=\Phi_j^{-u}x,\quad X_{u,v}=\Phi_i^{-v}y_u\in K .
+\end{equation}
+Call $n$ active at $x$ if such a pair exists, and set
+$R_n(x)=\max |X_{u,v}-c_i|$ over these pairs, zero for an empty set.
+
+\begin{lemma}\label{lem:pointwise}
+If $\lambda_i=B$ and $\lambda_j\ge D$, there are $C,\epsilon>0$
+such that
+\[
+                 H_n(x)\le C(1+n)^{-h} R_n(x)^\epsilon
+                   \qquad\text{a.e.}
+\]
+\end{lemma}
+
+We use one more variable than in the proof of Lemma~\ref{lem:gain}.
+We also use the following uniform multiplicity fact. For fixed $A,c$,
+all maps
+\[
+ (z_1,\ldots,z_d)\longmapsto\sum_{k=1}^d M_k e^{z_k A}c ,
+ \qquad z\in[0,1]^d ,
+\]
+with arbitrary real coefficient matrices $M_k$, have a common bound
+on the number of preimages with nonzero Jacobian, for every target
+point. Indeed these preimages form a definable family in the
+o-minimal structure of restricted analytic functions, with the entries
+of the $M_k$ and the target as parameters. Only fixed analytic
+functions on a neighbourhood of the cube are used. Each fibre is
+discrete by the inverse function theorem, hence finite by cell
+decomposition. Uniform finiteness gives the bound
+(see \cite[p.~11]{Pila} for these facts).
+
+\begin{proof}[Proof of Lemma~\ref{lem:pointwise}]
+Use the expansion in the proof of Lemma~\ref{lem:gain} with even
+$N\ge d+2$. Keep the first $d+1$ variables and freeze the others
+at fixed $T$. Retain the actual domain inside each box, so the
+averaging operator $\mathcal K$ now integrates over a subset of
+$[0,1]^{d+1}$. Put
+\[
+             m=a_3-a_2,\qquad L=(T-a_3)\ge0.
+\]
+Here $m\ge0$, $L+m=T-a_2\ge l-2$ and $|m-u_3|\le1$.
+Since the third stay is in $j$, the weight on the box is at most
+\begin{equation}\label{eq:weight}
+         C e^{-Bn-Bl-(\lambda_j-B)m}.
+\end{equation}
+The new input $\rho_j$ is in every finite $L^r$ by
+Theorem~\ref{thm:main}(a).
+
+Use the derivative columns $v_k$ as before. The determinant
+$P_0=\det(v_2,\ldots,v_{d+1})$ is independent of $z_1$.
+Let $\Lambda_0=\max|P_0|$ on the full cube, and
+$W=\max_{k\ge2,z_k}|v_k(z_k)|$ among these $d$ columns. Then
+\[
+                    \Lambda_0\ge c_* W e^{bL}.
+\]
+Indeed start with a column attaining $W$. For the next column use
+one of columns 2 and 3 still available. Its distance from the span of
+the first can be made at least $c_*e^{bL}$ by the projection argument
+in \eqref{eq:jac}. Complete the determinant with the remaining columns
+at distances at least $c_*$.
+
+Pass to the level $\delta/2<|P_0|/\Lambda_0\le\delta$ with
+$\delta=2^{-k}$, $k\ge0$. The set of allowed $(z_2,\ldots,z_{d+1})$
+has measure at most $C\delta^\eta$ by Lemma~\ref{lem:sublevel}.
+At every point of this level some determinant replacing one column
+of $P_0$ by $v_1$ has absolute value at least
+\[
+                 c_* \delta U(T)e^{bL}.
+\]
+Indeed in the expansion of $v_1$ in the displayed basis at least one
+coefficient has absolute value at least $|v_1|/(dW)$, and we use
+Cramer's rule. Partition according to a qualifying determinant, hold
+the unused variable fixed, and apply the uniform multiplicity bound
+and change of variables. Thus, for any nonnegative integrable $f$,
+\begin{equation}\label{eq:pointone}
+          \mathcal K_\delta f
+          \le C \delta^{-1} U(T)^{-1} e^{-bL}\|f\|_1 .
+\end{equation}
+
+For the input $1_K$ we first get $C\delta^\eta/U(T)$ by integrating
+in $z_1$ as in \eqref{eq:kinf}. There is a second bound at the
+output corresponding to $x$ before undoing the contraction.
+Whenever the integrand is nonzero, forward invariance gives
+\eqref{eq:active} with $u=t_1$, $v=t_2-t_1$. For fixed $t_2$,
+\[
+ X_{u,v}=c_i+e^{-t_2 A}(x-c_j-e^{uA}e),\qquad
+ \partial_u X_{u,t_2-u}=-e^{-(t_2-u)A}Ae .
+\]
+This derivative has length comparable to $U(n)$ and its derivative
+has length at most $C U(n)$. The time in a ball of radius $R_n(x)$
+is at most $C R_n(x)/U(n)$, by the same subdivision as in
+\eqref{eq:kinf}. Since $U(T)/U(n)\le C e^{C_0 l}$, we have
+\begin{equation}\label{eq:pointinf}
+ \mathcal K_\delta 1_K
+ \le C\delta^\eta U(T)^{-1}\min(1,R_n(x)e^{C_0 l}).
+\end{equation}
+
+Choose $r>1$ so large that $\eta(1-1/r)>1/r$. Apply H\"older's
+inequality inside the integral using \eqref{eq:pointone} for
+$\rho_j^r$ and \eqref{eq:pointinf} for $1_K$, and sum over $\delta$.
+For any $0<\epsilon<1-1/r$ the result is at most
+\[
+ C U(T)^{-1}e^{-bL/r}R_n(x)^\epsilon e^{C_0\epsilon l}
+                    \|\rho_j\|_r .
+\]
+Restoring the contraction contributes $e^{DT}$. By \eqref{eq:weight}
+and $n+l\le T\le n+l+3$, the remaining factor is bounded by
+\[
+ C (1+n)^{-h}\exp\big(-bL/r-(\lambda_j-B)m+C_0\epsilon l\big).
+\]
+Choose $C_0\epsilon<\min(b/r,\lambda_j-B)/2$. Since $L+m\ge l-2$,
+the sum over $l$ converges even with the polynomial number of boxes.
+The frozen variables and $T$ range over intervals of bounded length in
+each box. This proves the lemma.
+\end{proof}
+
+\subsection*{The geometry of the support}
+
+Assume still $\lambda_i=B$, $\lambda_j\ge D$, $d\ge2$.
+By Lemma~\ref{lem:pointwise}, $H$ is bounded whenever $h\ge2$.
+When $h\le1$ the behaviour at $c_i$ matters.
+
+\subsection*{A real eigenvalue}
+
+Suppose first that $-r$ is a real eigenvalue. Choose a real linear
+form $Z$ with $ZA=-rZ$ and $Z(c_j-c_i)=1$. For $X\in K$ put
+$z(X)=Z(X-c_i)$. By \eqref{eq:K}, for some $0\le f\le1$,
+\[
+ z(X)=\int_0^\infty r e^{-rs}f(s)\,ds,\qquad
+             |X-c_i|\le C z(X)^\gamma
+\]
+with $\gamma>0$. For the inequality use $|e^{sA}Ae|\le C e^{-bs}$.
+Splitting the integral at $s=r^{-1}\log(1/z(X))$ gives $\gamma=b/r$.
+The case $z(X)=0$ follows directly. For the pairs in \eqref{eq:active},
+\begin{equation}\label{eq:localz}
+      0\le z(X_{u,v})=e^{rv} z(y_u)\le1 .
+\end{equation}
+
+We record a choice of time independent of $n$. Take a complex left
+eigenform $F$ at $-\chi+\mathrm i\omega$, rescaled so that
+$\operatorname{Re} F(-Ae)=1$, possible by cyclicity. If $n$ is large
+and active then $|y_u-c_i|\le C e^{-bn}$ and
+$|F(y_u-c_i)|\le C e^{-\chi n}$. Near $c_i$ the derivative of
+$\operatorname{Re} F(y_u-c_i)$ in $u$ is at least $1/2$.
+There is a single choice $\xi=\xi(x)$ with
+\begin{equation}\label{eq:root}
+   \operatorname{Re} F(y_\xi-c_i)=0,\qquad
+             |u-\xi|\le C e^{-\chi n}
+\end{equation}
+for all these pairs, allowing $\xi$ just outside $[0,1]$.
+Indeed, the curve $s\mapsto\Phi_j^s c_i$ is injective on $[0,1]$
+since $e^{tA}-I$ is invertible for $t\ne0$. By compactness all
+$u\in[0,1]$ with $y_u$ sufficiently close to $c_i$ lie in one short
+interval. Throughout a slightly enlarged interval the derivative
+has the stated lower bound, by continuity of the flow. The
+intermediate value theorem gives \eqref{eq:root}.
+
+If $r<\chi$, put $\Delta=|z(y_\xi)|$. For every sufficiently large
+active $n$, \eqref{eq:localz} and \eqref{eq:root} give
+\[
+ e^{rn}\Delta\le C,\qquad
+ z(X_{u,v})\le C\big(e^{rn}\Delta+e^{-(\chi-r)n}\big).
+\]
+Thus $H$ is bounded. Indeed by Lemma~\ref{lem:pointwise} we only
+have to sum a fixed positive power of the right hand side. The first
+term grows geometrically up to a bounded value, or vanishes, and the
+second decays geometrically.
+
+Next let $r=\chi$ and $h=1$. Choose $F$ from a block of size two,
+and $J$ with $JA=(-\chi+\mathrm i\omega)J+F$.
+Write $\Delta=|z(y_\xi)|$, $E=|J(y_\xi-c_i)|$.
+From \eqref{eq:active} and the inverse flow we have
+\[
+ |J(y_u-c_i)-v F(y_u-c_i)|\le C e^{-\chi n}.
+\]
+By \eqref{eq:root} and boundedness of the derivative of $J(y_u-c_i)$,
+\[
+ E\le C(1+n)e^{-\chi n},\qquad
+ |u-\xi|\le C n^{-1}(E+e^{-\chi n}) .
+\]
+Consequently $e^{\chi n}\Delta\le C$ and
+\[
+ z(X_{u,v})\le C\big(e^{\chi n}\Delta+
+                         n^{-1}e^{\chi n}E+n^{-1}\big).
+\]
+The first two terms again grow at least geometrically for large $n$
+when nonzero, up to a uniform bound on active indices. For the last
+term, any positive power is summable with the additional factor
+$(1+n)^{-1}$ in Lemma~\ref{lem:pointwise}.
+
+Finally let $r=\chi$, $h=0$, and suppose there is also an eigenvalue
+$-\chi+\mathrm i\omega$, $\omega\ne0$. Normalize a corresponding
+left eigenform $Q$ by $Q(Ae)=\chi$. For $X\in K$,
+\begin{equation}\label{eq:curved}
+       z(X)-|Q(X-c_i)|\ge c_* z(X)^3 .
+\end{equation}
+Indeed the integral for $Q$ has the same integrand as that for $z$
+times $e^{\mathrm i\omega s}$. For any angle $\phi$ the set
+$1-\cos(\omega s-\phi)\le t^2$ has $\chi e^{-\chi s}\,ds$ measure
+at most $Ct$ for $0<t<1$, by summing over periods. Use the argument
+of $Q(X-c_i)$ for $\phi$ and $t$ a small multiple of $z(X)$.
+At least half the mass of the integral for $z$ lies outside the set,
+giving \eqref{eq:curved}.
+
+Choose $\xi$ now by $z(y_\xi)=0$, using $F=-Z/\chi$ in \eqref{eq:root}.
+Put $\Delta=|Q(y_\xi-c_i)|$. We have $e^{\chi n}\Delta\le C$
+on active indices by \eqref{eq:root} and \eqref{eq:active}.
+Since $Z(Ae)=Q(Ae)=\chi$,
+\[
+ |Q(y_u-c_i)-z(y_u)|\le C(\Delta+|u-\xi|^2).
+\]
+To see this, write $y_u-c_i=e^{-(u-\xi)A}(y_\xi-c_i)
++(e^{-(u-\xi)A}-I)e$ and expand the second term to first order.
+Use \eqref{eq:curved} at $X_{u,v}$ and the scaling of the two
+eigenforms to obtain
+\[
+ z(X_{u,v})^3\le C(e^{\chi n}\Delta+e^{-\chi n}).
+\]
+The same geometric sums prove boundedness of $H$.
+
+\subsection*{When the sum diverges}
+
+We prove unboundedness when $A$ has no real eigenvalue and $h\le1$,
+and also when $-\chi$ is simple, is the only real eigenvalue and all
+other eigenvalues have real part strictly greater than $-\chi$.
+In the first case $c_i$ is an interior point of $K$ by
+\cite[Lemma~5.1]{Sh26}. In the second case, we claim that if $P_*$ is
+the spectral projection for $-\chi$, then
+\begin{equation}\label{eq:ray}
+              c_i+t P_*Ae\in\operatorname{int}K
+                         \qquad(0<t<t_*).
+\end{equation}
+Indeed a nonzero real linear form $W$ supporting $K$ at $c_i$, oriented
+inward, must satisfy $W(e^{sA}Ae)\ge0$ for all $s\ge0$ by \eqref{eq:K}.
+If it has any component on the other spectral spaces, the leading
+term as $s\to\infty$, after division by a positive exponential times
+a power of $s$, is a nonzero real trigonometric polynomial without
+constant term, up to $o(1)$. Here cyclicity of $Ae$ ensures that no
+nonzero restriction to a spectral space disappears from the function.
+Such a polynomial takes values bounded away from zero on the negative
+side at arbitrarily large times. Otherwise its zero mean and boundedness
+would imply zero mean square, contrary to the sum of squared Fourier
+coefficients. Hence $W$ is a positive multiple of $Z$ for $r=\chi$.
+Since $Z(P_*Ae)=\chi>0$, \eqref{eq:ray} follows. Otherwise one could
+separate a sequence of the indicated points tending to $c_i$ from
+$\operatorname{int}K$ by unit forms. A convergent subsequence would
+give an inward supporting form nonpositive on $P_*Ae$.
+
+Fix $0<u_0<1$ and $x_0=\Phi_j^{u_0}c_i$. In the twice iterated
+last-switch formula take $v$ large and
+\[
+               u=u_0-t/U(v),\qquad t_0\le t\le2t_0
+\]
+for a fixed small $t_0>0$. At $x=x_0$ we have
+\[
+ X_{u,v}-c_i=e^{-vA}(e^{(t/U(v))A}-I)e
+       = t\, e^{-vA}Ae/U(v)+O(1/U(v)).
+\]
+Thus in the first case these points lie in a fixed compact subset
+of $\operatorname{int}K$ by smallness of $t_0$. In the second case
+$h=0$ and $e^{-vA}/U(v)\to P_*$, so the same holds by \eqref{eq:ray}.
+For each finite interval $v_0\le v\le V$ with $v_0$ large enough,
+this inclusion in a slightly larger compact subset persists throughout
+a neighbourhood of $x_0$, which may depend on $V$.
+Using positivity there in the inverse formula for the density gives
+\[
+ \rho_j(x)\ge c_*\int_{v_0}^V e^{(D-\lambda_i)v}U(v)^{-1}\,dv
+          =c_*\int_{v_0}^V(1+v)^{-h}\,dv
+\]
+a.e.\ on that neighbourhood, with $c_*$ independent of $V$.
+Null sets are harmless by Fubini and invertibility for fixed $u,v$.
+This diverges as $V\to\infty$ and proves unboundedness away from $c_j$.
+The lower bound holds for any $\lambda_j>0$ when $\lambda_i=B$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:bounded}]
+For $\lambda_j<D$ or $\lambda_i<B$, some finite $L^p$ fails by
+Theorem~\ref{thm:main}. For $\lambda_i>B$, parts (a) and (c) there
+give the result. In the remaining case $\lambda_i=B$ the preceding
+argument decides boundedness of $H$. When $H$ is bounded and
+$\lambda_j>D$, \eqref{eq:series} converges in $L^\infty$.
+For $\lambda_j=D$ with a real eigenvalue, repeat the strip argument
+of Section~\ref{sec:time}, which uses only boundedness of $H$.
+If there is no real eigenvalue and $\lambda_j=D$, the logarithmic
+lower bound \cite[Theorem~1.3(c)]{Sh26} applies for every other rate.
+\end{proof}
+
+\begin{corollary}\label{cor:light}
+Suppose $\rho_j$ belongs to every finite $L^p$ but is unbounded.
+Then as $L\to\infty$,
+\[
+ \log\big(1/F_{\rho_j}(L)\big)\asymp L
+\]
+with one exception. If $\lambda_j>D$, $\lambda_i=B$, $A$ has
+no real eigenvalue and $h=1$, then
+\[
+ \log\log\big(1/F_{\rho_j}(L)\big)\asymp L .
+\]
+\end{corollary}
+
+\begin{proof}
+We have $\lambda_j\ge D$, $\lambda_i\ge B$. When the second
+inequality is strict, Theorem~\ref{thm:main}(c) and the upper bound
+in its proof suffice. Suppose $\lambda_i=B$. The two lower bounds
+for the superlevel volume follow from the same proofs as the
+unboundedness assertions. At $\lambda_j=D$ without real eigenvalues
+we have the logarithmic lower bound at $c_j$. In the other unbounded
+cases use the integral over $[v_0,V]$ above. The neighbourhood of
+$x_0$ there contains a ball of radius $c_*e^{-C V}$ since
+$\|D_x X_{u,v}\|\le C U(V+1)$, and the compact set can be enlarged
+by a fixed distance. The integral grows as $V$ if $h=0$, and as
+$\log V$ if $h=1$.
+
+For the upper bounds write $H=H^*+(H-H^*)$ as in
+\eqref{eq:overlap}. The second part is bounded by
+Lemma~\ref{lem:pointwise}. Its sum under $V^m$ in \eqref{eq:series}
+is bounded when $\lambda_j>D$ and at most logarithmic in
+$1/|x-c_j|$ otherwise. For $H^*$ truncate the sum over $n$ at $N$.
+The initial terms are bounded in sum by $CN$ for $h=0$, by
+$C\log(2+N)$ for $h=1$, and by a constant for $h>1$.
+The rest is supported on a set of volume at most
+$C'e^{-BN/2}$ by Lemma~\ref{lem:volume}. The same conclusions
+hold for the sum of the iterates under $V$, by bounded overlap,
+$\lambda_j\ge D$ and $\sum_m e^{-Dm}<\infty$. Take $N$ of order
+$L$ for the exponential bound, or $e^{c_*L}$ for the double
+exponential bound, with sufficiently small constants.
+\end{proof}
+
+\section{The planar boundary}\label{sec:plane}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+Write the eigenvalues as $-\alpha,-\beta$ with $\alpha\ge\beta>0$.
+Use coordinates $(w,z)$ with $c_j=0$, $c_i=(0,1)^{\mathsf T}$ and
+\[
+                    A=\begin{pmatrix}-\alpha&1\\0&-\beta\end{pmatrix}.
+\]
+Indeed if $e=c_i-c_j$, then $(A+\beta I)e,e$ is a basis by cyclicity,
+and the claimed formula follows from Cayley--Hamilton.
+Put $\Psi(t)=\int_0^t e^{(\alpha-\beta)s}\,ds$. Then
+\[
+ e^{tA}(w,z)^{\mathsf T}
+   =\big(e^{-\alpha t}(w+\Psi(t)z),e^{-\beta t}z\big)^{\mathsf T}.
+\]
+Use $w(x),z(x)$ for the corresponding coordinate projections. On the
+compact invariant set $K$ in \eqref{eq:K}, $0\le z\le1$, the only point with $z=0$ is
+the origin, and
+\begin{equation}\label{eq:wbound}
+                     w\le (1-z)/\beta .
+\end{equation}
+In fact, for a past fraction $0\le f\le1$ in mode $i$,
+\[
+ z=\int_0^\infty\beta e^{-\beta s}f(s)\,ds,\qquad
+ w=\int_0^\infty e^{-\alpha s}(1-\beta\Psi(s))(1-f(s))\,ds .
+\]
+For the second identity write the stationary solution relative to $c_i$.
+This proves \eqref{eq:wbound}. The projection onto $z$ is the scalar
+switching model, so the beta densities used in Section~\ref{sec:tails}
+with $D$ replaced by $\beta$ give
+\begin{equation}\label{eq:negmoment}
+            \int_K (1-z)^{-1}\,\mu_j(dw\,dz)<\infty .
+\end{equation}
+Indeed the density of label $j$ has a factor $(1-z)^{\lambda_i/\beta}$.
+
+Fix $0<\delta<1$. We study $\rho_j$ on $\{z\ge\delta\}$. Start at
+$x=(w,z)\in K$, put $d_x=1-z$, $y=\Phi_i^v x$ and $X=\Phi_j^u y$.
+The two recent stays $u,v\ge0$ have weight
+$\lambda_i\lambda_j e^{-\lambda_j u-\lambda_i v}\,du\,dv$
+against $\mu_j(dx)$ in the twice iterated last-switch identity.
+For $z(X)\ge\delta$ we have $0\le u\le U_\delta=\beta^{-1}\log(1/\delta)$.
+The Jacobian for fixed $x$ is
+\begin{equation}\label{eq:2jac}
+ |\det D_{(u,v)}X|=\alpha\beta e^{-Du}|w(y)|,\qquad
+ w(y)=e^{-\alpha v}(w-\Psi(v)d_x).
+\end{equation}
+Indeed the two columns before applying $e^{uA}$ are $Ay$ and $A(y-c_i)$.
+For $d_x>0$ the multiplicity off the zero set in \eqref{eq:2jac} is
+at most two. To see this, keep the output coordinate $z(X)>0$ fixed.
+For each $v$ with $z(y)=1-e^{-\beta v}d_x\ge z(X)$ there is one
+possible $u$, and the remaining output coordinate is strictly monotone
+between consecutive zeros of $w(y)$ by \eqref{eq:2jac} and
+$\partial_u z(X)=-\beta z(X)$. There is at most one such zero.
+
+Choose an integer $V_0$ large enough that for $v\ge V_0$,
+\[
+ e^{-\alpha v}(\Psi(v)-1/\beta)\ge c_*e^{-\beta v}(1+v)^h ,
+\]
+where $h=0$ for $\alpha>\beta$ and $h=1$ for $\alpha=\beta$.
+By \eqref{eq:wbound}, $|w(y)|\ge c_*e^{-\beta v}(1+v)^h d_x$.
+For $\lambda_i\ge\beta$ the entire contribution from $v\ge V_0$
+is bounded by $C_\delta\int d_x^{-1}\mu_j(dx)$, using
+\eqref{eq:2jac}, the multiplicity bound and \eqref{eq:negmoment}.
+The zero set of the Jacobian has measure zero in the time variables
+for each $x$ with $d_x>0$.
+
+For $\lambda_i<\beta$ put $q_i=\beta/(\beta-\lambda_i)$.
+For $n\ge V_0$ let $A_n$ be the contribution on $\{z\ge\delta\}$
+from $n\le v\le n+1$. The same bounds give
+\[
+     \|A_n\|_\infty\le C_\delta M_n/W_n,\qquad
+     \|A_n\|_1\le C M_n .
+\]
+If $\delta$ is sufficiently small, these contributions include
+$H_n$ for all large $n$, because
+$z(\Phi_j^u c_i)\ge e^{-\beta}$ for $0\le u\le1$.
+By the proof of Lemma~\ref{lem:localtail}, therefore,
+\begin{equation}\label{eq:planetail}
+ F_{\sum_{n\ge V_0}A_n}(L)
+   \le C_\delta L^{-q_i}(\log L)^{-h(q_i-1)}
+\end{equation}
+for large $L$, with a matching lower bound for small $\delta$.
+Indeed one uses $\|A_n\|_\infty$ directly in the upper estimate
+and applies the mass and volume argument to $H_n$ for the lower
+bound. These steps require no condition on $\lambda_j$.
+For $v\le V_0$ the contribution with $|w(y)|\ge\eta$ is bounded
+by $C_\delta/\eta$ for each fixed $\eta>0$.
+
+We treat the remaining times by an iteration in the integrability
+exponent. On $v\le V_0$, $z(y)\ge\delta$, $|w(y)|<\eta$, we have
+$z(x)\ge\delta'$ for some $\delta'>0$ if $\eta$ is sufficiently small.
+Otherwise compactness gives a limit with $x=0$, $z(y)\ge\delta$ and
+$w(y)=0$, impossible since $w(\Phi_i^v0)=-e^{-\alpha v}\Psi(v)$.
+For $0<l\le\eta$ let $T_l$ be the contribution to the output density
+on $z(X)\ge\delta$ from $u\le U_\delta$, $v\le V_0$ and
+$l/2\le |w(y)|<l$, acting on an input density $f$ supported in $K$.
+Then
+\[
+ \|T_l\|_{1\to1}\le C_\delta,\qquad
+ \|T_l\|_{1\to\infty}\le C_\delta/l,\qquad
+ \|T_l\|_{\infty\to\infty}\le C_\delta l .
+\]
+The first bound follows by integration and the second by \eqref{eq:2jac}.
+For the third, hold $X$ fixed and use the inverse flows to evaluate
+$f$. All weights and inverse Jacobians are bounded on these time intervals.
+The $u$-length is $O_\delta(l)$ because
+\[
+ w(\Phi_j^{-u}X)=e^{\alpha u}
+              \big(w(X)+\Psi(-u)z(X)\big)
+\]
+and the expression in parentheses has derivative at most
+$-\delta e^{-(\alpha-\beta)U_\delta}$.
+
+For $1<r\le s<2r-1$ we obtain
+\[
+ \|T_l f\|_s\le C_{\delta,r,s} l^{(2r-1)/s-1}\|f\|_r .
+\]
+Indeed interpolation gives the bound $C_\delta l^{1-1/r}$ on $L^r$,
+and the $L^1$ to $L^\infty$ bound gives
+$C_\delta l^{-1}\|f\|_r$ by bounded support. Interpolate these
+output norms. If $r>2$, interpolation of the two bounds into
+$L^\infty$ gives $C_{\delta,r} l^{1-2/r}\|f\|_r$. These estimates
+are summable over $l=\eta 2^{-m}$.
+
+Start with some $r>1$ by Theorem~\ref{thm:main}(a). If $\rho_j$
+belongs to $L^r$ on $\{z\ge\delta'\}$ for every $\delta'>0$, we
+have proved that its part with $v\le V_0$ belongs to $L^s$ on
+$\{z\ge\delta\}$ for every $\delta>0$ and $r\le s<2r-1$.
+For $\lambda_i\ge\beta$ we may thus replace $r-1$ by $3(r-1)/2$
+until $r>2$, then take the bounded estimate. For $\lambda_i<\beta$,
+\eqref{eq:planetail} allows the same iteration with new exponents
+kept below $q_i$. We can reach $r<q_i$ with $2r-1>q_i$, so the part
+with $v\le V_0$ belongs to some $L^s$, $s>q_i$. Hence the upper
+bound in \eqref{eq:planetail} and its lower counterpart for small
+$\delta$ hold also for the full density on $\{z\ge\delta\}$.
+Integrating the distribution function proves the asserted criteria,
+since $K\cap\{z=0\}=\{c_j\}$ and $K$ is compact.
+\end{proof}
+
+\subsection*{An obstruction in higher dimensions}
+
+Let $d\ge3$, $A=\operatorname{diag}(-r_1,\ldots,-r_d)$ with
+$r_1>\cdots>r_d>0$, and take $c_j=0$, $c_i=(1,\ldots,1)^{\mathsf T}$.
+For $1<p\le\infty$, membership of $\rho_j$ in $L^p$ outside every
+neighbourhood of $c_j$ requires
+\[
+ \lambda_j\ge (r_3+\cdots+r_d)(1-1/p),
+\]
+strictly for finite $p$, however large $\lambda_i$ is.
+Indeed, $\mu_j(e^{nA}K)$ is at least $\pi_j e^{-\lambda_j n}$ by
+the event of no jump during time $n$ in label $j$. By applying
+\eqref{eq:lastm} twice, at least $c_* e^{-\lambda_j n}$ of $\mu_j$
+therefore lies in
+\[
+ E_n=\bigcup_{0\le u\le1,\ 1\le v\le2}
+       \Phi_j^u\Phi_i^v(e^{nA}K) .
+\]
+These sets stay away from $c_j$ for large $n$, and their volumes
+are at most $C e^{-(r_3+\cdots+r_d)n}$. In fact cover the parameter
+rectangle by $O(e^{2r_2n})$ squares of side $e^{-r_2n}$. The maps
+are uniformly Lipschitz in $u,v$, and on each square the side lengths
+of a containing box are $O(e^{-r_2n})$ for the first two coordinates
+and $O(e^{-r_kn})$ for coordinates $k\ge3$. Now use H\"older's
+inequality on $E_n$ and, for finite $p$, absolute continuity of the
+integral of $\rho_j^p$ away from $c_j$.
+
+\section*{Open problems}
+
+1. When $\tau_i<\min(\sigma_j,1)$, does
+$L^q(\log L)^a F_{\rho_j}(L)$ have a limit?
+The proof of the limit in Theorem~\ref{thm:tail} follows a
+single trajectory. Near the orbit from the other centre the
+transverse shape of the contracting ellipsoids can rotate.
+
+2. In the exceptional case of Corollary~\ref{cor:light}, does
+$L^{-1}\log\log(1/F_{\rho_j}(L))$ converge? The upper bound
+sums over all active holding times. The lower bound integrates
+over a narrow range of $u$ for each $v$ and gives no matching coefficient.
+
+3. In Malrieu's planar example with $\lambda_j>\lambda_i$, for
+which rates is $\rho_j\in W^{1,p}$, $1<p<\infty$? This is part
+of \cite[Open problem~2]{Sh26t}. Lemma~\ref{lem:gain} bounds
+the densities of the pieces but gives no estimates on their
+differences under translations.
+
+4. For a common nonscalar $A$ and three centres, which rates
+decide $L^p$ membership for one mode, $1<p<\infty$, if the
+densities exist but some pair of centres has a noncyclic difference? This is a case of
+\cite[Open problem~3]{Sh26m}. Paths switching only within
+that pair may have arbitrarily many switches without supplying
+the full rank used in Lemma~\ref{lem:ell}.
+
+5. For two different symmetric negative definite matrices in
+the plane that do not commute, what is the single-mode $L^p$
+criterion for $1<p<\infty$ when both densities exist? For an example
+with a rotating field see \cite[Proposition~5.1]{Sh26d}. The linear image of a
+ball in Lemma~\ref{lem:ell} now depends on the whole switching path.
+
+\section*{Notation}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+Symbol & Meaning & First use\\[2pt]
+$\Phi_k^t,\lambda_k$ & Flow and exit rate in label $k$ & Section~\ref{sec:intro}\\
+$\rho_k,\mu_k$ & Joint density and measure for label $k$ & Sections~\ref{sec:intro}, \ref{sec:setting}\\
+$D,\chi,B$ & Total, fastest and remaining contraction rates & Section~\ref{sec:intro}\\
+$\theta,\theta_s$ & $1-1/p$ and $1-1/s$ & Sections~\ref{sec:intro}, \ref{sec:blocks}\\
+$\varkappa,h$ & Largest fastest Jordan size and $\varkappa-1$ & Section~\ref{sec:intro}\\
+$\sigma_j,\tau_i$ & $\lambda_j/D$ and $\lambda_i/B$ & Section~\ref{sec:intro}\\
+$q,a,F_f$ & Critical exponent, $h(q-1)$ and superlevel volume & Section~\ref{sec:intro}\\
+$P,\Sigma,\nu,G_j$ & Matrix, section, flux measure and profile & Section~\ref{sec:intro}\\
+$\ell,\varphi_k$ & Fastest left eigenvector and $|\ell(x-c_k)|$ & Section~\ref{sec:setting}\\
+$H_n,M_n,W_n$ & Two recent stays, mass scale and volume scale & Section~\ref{sec:blocks}\\
+\end{tabular}
+\end{center}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by
+Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103). The use of Claude in this work was supported by
+Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+Under the author's direction, OpenAI's Codex first treated rotating
+similarities and the density profile in that case. Anthropic's Claude
+proved the strict inequalities for general matrices, derived the obstruction
+from the volume swept by a Jordan block, and drafted the original text.
+Codex then obtained the critical boundedness result for a real eigenvalue,
+the switch-time estimate of Lemma~\ref{lem:gain}, the sharp endpoint and
+distribution functions, the general section formula, and the results on
+boundedness and local integrability in Sections~\ref{sec:pointwise}--\ref{sec:plane}. Codex also
+revised the proofs and text and wrote computational checks. No proof
+assistant was used. The systems used Math Brain~\cite{MathBrainRepo}
+within the Brain framework~\cite{BrainFramework} to share results and
+check arguments. The research system is described in \cite{MathBrainPaper}.
+The regularity question is due to Malrieu~\cite{Mal15}. The proof uses
+the splitting of Bena\"im and Bichard~\cite{BB25} and the last-switch
+identity of Bakhtin, Hurth and Mattingly~\cite{BHM15}. Bakhtin, Hurth,
+Lawley and Mattingly~\cite{BHLM21} found the singularities along an orbit
+in the planar diagonal case. The author directed the work and is responsible
+for the content of the paper and for decisions concerning its dissemination.
+
+\section*{Data availability}
+No external data were used. The numerical checks in \texttt{code/} at
+\url{https://github.com/yspennstate/switched-affine-single-mode}
+are independent of the proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem{BH12}
+Y.~Bakhtin and T.~Hurth,
+\emph{Invariant densities for dynamical systems with random switching},
+Nonlinearity \textbf{25} (2012), no.~10, 2937--2952. \url{https://doi.org/10.1088/0951-7715/25/10/2937}; arXiv:1203.5744.
+
+\bibitem{BHLM21}
+Y.~Bakhtin, T.~Hurth, S.~D.~Lawley and J.~C.~Mattingly,
+\emph{Singularities of invariant densities for random switching between two linear ODEs in 2D},
+SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{20} (2021), no.~4, 1917--1958. \url{https://doi.org/10.1137/20M1364345}; arXiv:2009.01299 (statement numbers cited from version 1).
+
+\bibitem{BHM15}
+Y.~Bakhtin, T.~Hurth and J.~C.~Mattingly,
+\emph{Regularity of invariant densities for 1D systems with random switching},
+Nonlinearity \textbf{28} (2015), no.~11, 3755--3787. \url{https://doi.org/10.1088/0951-7715/28/11/3755}; arXiv:1406.5425.
+
+\bibitem{BB25}
+M.~Bena\"im and A.~Bichard,
+\emph{Regularity of invariant densities for random switching between two linear ODEs in $\mathbb R^d$},
+SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{24} (2025), no.~3, 2473--2488. \url{https://doi.org/10.1137/24M1696172}; arXiv:2406.17891v2 (statement numbers cited from this version).
+
+\bibitem{BLMZ15}
+M.~Bena\"im, S.~Le~Borgne, F.~Malrieu and P.-A.~Zitt,
+\emph{Qualitative properties of certain piecewise deterministic Markov processes},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{51} (2015), no.~3, 1040--1075. \url{https://doi.org/10.1214/14-AIHP619}; arXiv:1204.4143.
+
+\bibitem{BT24}
+M.~Bena\"im and O.~Tough,
+\emph{On invariant distributions of Feller Markov chains with applications to dynamical systems with random switching},
+Probab.\ Theory Related Fields \textbf{192} (2025), no.~3--4, 1283--1324. \url{https://doi.org/10.1007/s00440-024-01307-y}; Correction, ibid.\ \textbf{193} (2025), 623--624, \url{https://doi.org/10.1007/s00440-025-01411-7}; arXiv:2310.17543.
+
+\bibitem{BT25}
+M.~Bena\"im and O.~Tough,
+\emph{Regularity of the stationary density for systems with fast random switching},
+Nonlinearity \textbf{38} (2025), no.~8, 085012. \url{https://doi.org/10.1088/1361-6544/adeef8}; arXiv:2212.03632.
+
+\bibitem{Mal15}
+F.~Malrieu,
+\emph{Some simple but challenging Markov processes},
+Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{24} (2015), no.~4, 857--883. \url{https://doi.org/10.5802/afst.1468}; arXiv:1412.7516.
+
+\bibitem{Pila}
+J.~Pila, \emph{Point-counting and applications}, Arizona Winter School
+lecture notes, 2023, \url{https://swc-math.github.io/aws/2023/2023PilaNotes.pdf}.
+
+\bibitem{Sh26}
+Y.~Shmalo,
+\emph{Sharp $L^p$ and Sobolev integrability of invariant densities for random switching between two affine flows with a common linear part},
+preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25022246}; statement numbers cited from the version at \url{https://github.com/yspennstate/switched-affine-flows-density-integrability/tree/5f95cda0cc}.
+
+\bibitem{Sh26m}
+Y.~Shmalo,
+\emph{Exact $L^p$ integrability for random switching among affine flows with a common linear part},
+preprint, 2026. \url{https://github.com/yspennstate/switched-affine-flows-many-modes/tree/7707a36f6e}.
+
+\bibitem{Sh26d}
+Y.~Shmalo,
+\emph{Sharp integrability for random switching between affine flows with different matrices},
+preprint, 2026. \url{https://github.com/yspennstate/switched-affine-flows-different-matrices/tree/e233115f49}.
+
+\bibitem{Sh26t}
+Y.~Shmalo,
+\emph{Derivative thresholds for invariant densities under random switching between two rotating contractions},
+preprint, 2026. \url{https://github.com/yspennstate/switching-derivative-thresholds/tree/64097ab726}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, description of the method, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026,
+\url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, description of the method with examples, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\end{thebibliography}
+
+\end{document}
